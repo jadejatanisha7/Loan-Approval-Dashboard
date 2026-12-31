@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Loan Dashboard</h1>
+    <p>Applications, approvals and credit profiles at a glance.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="kpis">
+      <div class="kpi"><span class="kpi-label">Applications</span><span class="kpi-value" id="kpi-applications">–</span></div>
+      <div class="kpi"><span class="kpi-label">Approval rate</span><span class="kpi-value" id="kpi-approval">–</span></div>
+      <div class="kpi"><span class="kpi-label">Average loan requested</span><span class="kpi-value" id="kpi-loan">–</span></div>
+      <div class="kpi"><span class="kpi-label">Average credit score</span><span class="kpi-value" id="kpi-score">–</span></div>
+    </section>
+
+    <section class="grid">
+
+      <article class="card">
+        <h2>Income vs loan amount requested</h2>
+        <div class="chart"><canvas id="chart-income-loan"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Credit score vs interest rate</h2>
+        <div class="chart"><canvas id="chart-score-rate"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Average loan requested by credit score range</h2>
+        <div class="chart"><canvas id="chart-loan-score"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Approval rate by credit score band</h2>
+        <div class="chart"><canvas id="chart-approval-score"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Average credit score by age</h2>
+        <div class="chart"><canvas id="chart-score-age"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Approval rate by age</h2>
+        <div class="chart"><canvas id="chart-approval-age"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Loan purpose by loan term</h2>
+        <div class="chart"><canvas id="chart-purpose-term"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Loan type by loan purpose</h2>
+        <div class="chart"><canvas id="chart-type-purpose"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Loan approval by gender</h2>
+        <div class="chart"><canvas id="chart-approval-gender"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Occupation type</h2>
+        <div class="chart"><canvas id="chart-occupation"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Total loan amount requested by purpose</h2>
+        <div class="chart"><canvas id="chart-amount-purpose"></canvas></div>
+      </article>
+
+      <article class="card">
+        <h2>Average credit score by employment and education</h2>
+        <div class="chart"><canvas id="chart-employment-education"></canvas></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Correlation between key loan variables</h2>
+        <div class="table-scroll"><table id="heatmap" class="heatmap"></table></div>
+      </article>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
